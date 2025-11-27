@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Personal Finance Dashboard</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #EDEBED; margin: 0; padding: 20px; color: #333; padding-top: 80px; }
+        .container { max-width: 900px; margin: 0 auto; background: #F2DAE9; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h1, h2 { color: #2c3e50; border-bottom: 2px solid #e0e0e0; padding-bottom: 10px; }
+        form { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr auto; gap: 15px; align-items: center; margin-bottom: 30px; }
+        input, select, button { padding: 10px; border-radius: 5px; border: 1px solid #ccc; font-size: 16px; }
+        button { background-color: #275430; color: white; border: none; cursor: pointer; transition: background-color 0.3s; }
+        button:hover { background-color: #428F51; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 12px; border-bottom: 1px solid #ddd; }
+        th { background-color: #ecf0f1; }
+        .expense { color: #c0392b; }
+        .income { color: #27ae60; }
+        .btn-logout {
+        background-color: #e74c3c; /* Red color */
+        color: white;
+        padding: 10px 15px;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+        font-size: 14px;
+        transition: background 0.3s;
+        }
+
+        .btn-logout:hover {
+            background-color: #c0392b; /* Darker red on hover */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h1 style="margin: 0;">Finance Dashboard</h1>
+
+                <a href="{{ url_for('logout') }}" class="btn-logout">Log Out</a>
+            </div>
+
+    <p>Welcome, {{ username }}!</p>
+        <h2>
+            Monthly Summary for: {{ selected_date.strftime('%B, %Y') }}
+        </h2>
+
+        <!-- The new form to select a month and year -->
+        <form action="/" method="get">
+            <label for="month">Select Month:</label>
+            <input type="number" id="month" name="month" min="1" max="12" value="{{ selected_date.month }}">
+
+            <!-- Add id="year" to the year input -->
+            <label for="year">Select Year:</label>
+            <input type="number" id="year" name="year" value="{{ selected_date.year }}">
+
+            <button type="submit">View Summary</button>
+        </form>
+
+        <!-- The summary table -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Total Income</th>
+                    <th>Total Expenses</th>
+                    <th>Net Balance</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="income">${{ "%.2f"|format(total_income) }}</td>
+                    <td class="expense">-${{ "%.2f"|format(total_expenses) }}</td>
+                    <td class="{% if net_balance >= 0 %}income{% else %}expense{% endif %}">
+                        ${{ "%.2f"|format(net_balance) }}
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Add New Transaction</h2>
+        <form action="/add" method="post">
+            <select name="type" required>
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+            </select>
+            <input type="text" name="description" placeholder="Description (e.g., Groceries)" required>
+            <input type="number" step="0.01" name="amount" placeholder="Amount" required>
+            <input type="text" name="category" placeholder="Category (e.g., Food)">
+            <button type="submit">Add</button>
+        </form>
+
+        <h2>Transactions</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Amount</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- This is a Jinja2 loop. It will create a new row for every transaction. -->
+                {% for transaction in transactions %}
+                <tr>
+                    <td>{{ transaction[5] }}</td>
+                    <td>{{ transaction[1] }}</td>
+                    <td>{{ transaction[2] }}</td>
+                    <td>{{ transaction[4] }}</td>
+                    <!-- We use the 'expense' or 'income' class for color coding -->
+                    <td class="{{ transaction[1] }}">
+                        {% if transaction[1] == 'expense' %}-{% endif %}${{ "%.2f"|format(transaction[3]) }}
+                    </td>
+
+                    <td>
+                        <form action="{{ url_for('delete', transaction_id=transaction[0]) }}" method="post" onsubmit="return confirm('Are you sure you want to delete this transaction?');">
+                            <button type="submit">Delete</button>
+                        </form>
+                    </td>
+
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" style="text-align:center;">No transactions yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
