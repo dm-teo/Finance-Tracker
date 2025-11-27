@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome - Finance Tracker</title>
+    <style>
+        body { font-family: sans-serif; background-color: #EDEBED; text-align: center; padding-top: 80px; }
+        .container {
+            max-width: 700px;
+            margin: 0 auto 50px auto;
+            background: #F2DAE9;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        h1 { color: #2c3e50; }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            margin: 10px;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px; font-size: 18px;
+        }
+
+        .btn-login { background-color: #275430; }
+        .btn-register { background-color: #275430; }
+        .btn:hover { background-color: #428F51; }
+
+        .about-section {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Two columns */
+            gap: 40px;
+            background: #F2DAE9;
+            padding: 30px;
+            padding-top: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .about-text h3 { color: #275430; font-size: 1.5em; margin-bottom: 15px; }
+        .about-text p { line-height: 1.6; color: #666; }
+
+        .features-list { list-style: none; padding: 0; }
+        .features-list li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+            color: #444;
+        }
+
+        .features-list li::before {
+            content: '✔';
+            color: #275430;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to your Personal Finance Tracker</h1>
+        <p>Securely track your income and expenses.</p>
+        <br>
+        <a href="/login" class="btn btn-login">Log In</a>
+        <a href="/register" class="btn btn-register">Register</a>
+    </div>
+
+    <div class="about-section">
+        <div class="about-text">
+            <h3>Why choose us?</h3>
+            <p>
+                Financial freedom starts with clarity. We believe that tracking your finances shouldn't be a chore.
+                Our tracker replaces messy spreadsheets with a clean, secure, and intuitive dashboard.
+            </p>
+            <p>
+                Whether you are saving for a dream vacation or just trying to understand where your salary goes,
+                we give you the insights you need to make smarter decisions.
+            </p>
+        </div>
+
+        <div class="features">
+            <h3>What you get:</h3>
+            <ul class="features-list">
+                <li><strong>Simple Tracking:</strong> Log income and expenses in seconds.</li>
+                <li><strong>Visual Insights:</strong> Interactive charts to see your money flow.</li>
+                <li><strong>Historical Data:</strong> Analyze your spending month by month.</li>
+                <li><strong>Secure:</strong> Your data is protected with bank-grade encryption.</li>
+            </ul>
+        </div>
+
+    </div>
+
+</body>
+</html>
